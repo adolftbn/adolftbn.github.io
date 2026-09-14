@@ -135,9 +135,9 @@
   .btn-ghost{color:var(--ink-dim);}
   .btn-ghost:hover{color:var(--ink);border-color:var(--ink-mute);}
  
-  .scope{aspect-ratio:1/0.72;background:var(--surface);border:1px solid var(--border);position:relative;padding:18px;}
+  .scope{aspect-ratio:1/0.72;background:var(--surface);border:1px solid var(--border);position:relative;padding:18px;display:flex;flex-direction:column;}
   .scope-label{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-mute);margin-bottom:6px;}
-  .scope svg{width:100%;height:auto;display:block;}
+  .scope img{width:100%;height:auto;min-height:0;flex:1;display:block;object-fit:cover;object-position:68% center;}
   .scope-caption{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-mute);margin-top:8px;text-align:right;}
  
   /* ---------- SECTION SHELL ---------- */
@@ -216,9 +216,6 @@
     .feat-icon{display:none;}
   }
  
-  @media (prefers-reduced-motion: reduce){
-    #scopePath{animation:none !important; stroke-dashoffset:0 !important;}
-  }
 </style>
 </head>
 <body>
@@ -247,27 +244,15 @@
       <p class="lede" data-i18n="hero.lede">Embedded systems and control engineering — from PID loops on a coffee dryer to λ-scheduled controllers on an egg incubator. I build the loop, then I make it behave.</p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">View Projects</a>
+        <a href="[Indonesia]%20Adolf%20Gabetua%20Tambunan.pdf" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="hero.cv">Download CV</a>
         <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Get in Touch →</a>
       </div>
     </div>
     <div class="scope plate">
       <span class="fid-tr"></span><span class="fid-bl"></span>
-      <div class="scope-label"><span data-i18n="scope.label1">y(t) — STEP RESPONSE</span><span>CH1 · 1.0 s/div</span></div>
-      <svg viewBox="0 0 400 220" fill="none">
-        <g stroke="#D7E2DA" stroke-width="1">
-          <line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="80" x2="400" y2="80"/>
-          <line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="160" x2="400" y2="160"/>
-          <line x1="50" y1="0" x2="50" y2="220"/><line x1="100" y1="0" x2="100" y2="220"/>
-          <line x1="150" y1="0" x2="150" y2="220"/><line x1="200" y1="0" x2="200" y2="220"/>
-          <line x1="250" y1="0" x2="250" y2="220"/><line x1="300" y1="0" x2="300" y2="220"/>
-          <line x1="350" y1="0" x2="350" y2="220"/>
-        </g>
-        <line x1="0" y1="60" x2="400" y2="60" stroke="#A8672F" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <text x="356" y="52" fill="#A8672F" font-family="IBM Plex Mono" font-size="9">SP</text>
-        <path id="scopePath" d="M20,190 C 60,190 70,20 110,45 C 135,62 140,75 160,60 C 175,49 180,58 195,60 C 230,63 260,60 400,60"
-          stroke="#0C8F5C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      </svg>
-      <div class="scope-caption">IMC-based segmented PID · λ scheduling</div>
+      <div class="scope-label"><span>PROFILE // ADOLF G.T</span><span>PORTRAIT</span></div>
+      <img src="IMG_9995.JPG" alt="Adolf Gabetua Tambunan" loading="eager">
+      <div class="scope-caption">Embedded systems · Control engineering</div>
     </div>
   </div>
 </section>
@@ -571,16 +556,6 @@
 </footer>
  
 <script>
-  // Animate the step-response trace on load
-  const path = document.getElementById('scopePath');
-  const len = path.getTotalLength();
-  path.style.strokeDasharray = len;
-  path.style.strokeDashoffset = len;
-  path.style.animation = 'draw 1.8s ease-out forwards';
-  const styleSheet = document.createElement('style');
-  styleSheet.textContent = `@keyframes draw { to { stroke-dashoffset: 0; } }`;
-  document.head.appendChild(styleSheet);
- 
   // ---------- i18n ----------
   const i18n = {
     "nav.about": {en:"About", id:"Tentang"},
@@ -593,6 +568,7 @@
     "hero.h1": {en:"Adolf Gabetua Tambunan<br><span>tunes systems to settle right.</span>", id:"Adolf Gabetua Tambunan<br><span>menyetel sistem hingga stabil.</span>"},
     "hero.lede": {en:"Embedded systems and control engineering — from PID loops on a coffee dryer to λ-scheduled controllers on an egg incubator. I build the loop, then I make it behave.", id:"Sistem tertanam dan rekayasa kontrol — dari loop PID pada mesin pengering kopi hingga kontroler berbasis λ scheduling pada inkubator telur. Saya bangun loop-nya, lalu saya buat dia stabil."},
     "hero.cta1": {en:"View Projects", id:"Lihat Proyek"},
+    "hero.cv": {en:"Download CV", id:"Unduh CV"},
     "hero.cta2": {en:"Get in Touch →", id:"Hubungi Saya →"},
     "scope.label1": {en:"y(t) — STEP RESPONSE", id:"y(t) — RESPON STEP"},
  
